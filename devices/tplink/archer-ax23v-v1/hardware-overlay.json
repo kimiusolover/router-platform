@@ -1,0 +1,143 @@
+{
+  "schema": "router-platform.hardware-overlay/v1",
+  "base_device": "tplink-archer-ax23-v1",
+  "platform": {
+    "soc": "MT7621DAT",
+    "architecture": "mipsel",
+    "openwrt_target": "ramips/mt7621",
+    "ram_bytes": 134217728,
+    "flash": {
+      "type": "spi-nor",
+      "size_bytes": 16777216
+    },
+    "evidence": "inherited-upstream-high-confidence"
+  },
+  "ethernet": {
+    "switch": "mt7621",
+    "speed": "1g",
+    "wan": {
+      "type": "dedicated-gmac",
+      "gmac": 1,
+      "phy": 0,
+      "mac_source": "config:0x8",
+      "mac_increment": 1
+    },
+    "lan1": {
+      "type": "dsa",
+      "port": 1,
+      "phy": 1
+    },
+    "lan2": {
+      "type": "dsa",
+      "port": 2,
+      "phy": 2
+    },
+    "lan3": {
+      "type": "dsa",
+      "port": 3,
+      "phy": 3
+    },
+    "lan4": {
+      "type": "dsa",
+      "port": 4,
+      "phy": 4
+    },
+    "evidence": "third-party-build-and-user-report"
+  },
+  "factory_image": {
+    "format": "tplink-safeloader",
+    "base_board_id": "ARCHER-AX23-V1",
+    "image_size_kib": 15744,
+    "support_list_entry": {
+      "product_name": "Archer AX23V",
+      "product_version": "1.0",
+      "special_id": "4A500000"
+    },
+    "evidence": "third-party-build-and-user-report"
+  },
+  "nvmem": {
+    "base_mac": {
+      "partition": "config",
+      "offset": 8,
+      "length": 6,
+      "status": "needs-device-dump"
+    },
+    "radio_eeprom": {
+      "partition": "radio",
+      "offset": 0,
+      "length": 3584,
+      "status": "needs-device-dump"
+    }
+  },
+  "wifi": {
+    "bus": "pcie",
+    "chipset": "MT7915DAN+MT7975DN",
+    "driver": "mt7915e",
+    "bands": [
+      {
+        "band": "2.4g",
+        "max_streams": 2,
+        "max_width_mhz": 40,
+        "eeprom_ref": "radio:0x0"
+      },
+      {
+        "band": "5g",
+        "max_streams": 2,
+        "max_width_mhz": 80,
+        "eeprom_ref": "radio:0x0"
+      }
+    ],
+    "evidence": "inherited-upstream-needs-device-dump"
+  },
+  "leds": {
+    "power": {
+      "gpio": 7,
+      "active_low": true
+    },
+    "wlan": {
+      "gpio": 8,
+      "active_low": true
+    },
+    "wan": {
+      "gpio": null,
+      "active_low": null
+    },
+    "lan": {
+      "gpio": null,
+      "active_low": null
+    },
+    "wps": {
+      "gpio": null,
+      "active_low": null
+    },
+    "evidence": "partial-upstream-needs-gpio-check"
+  },
+  "buttons": {
+    "reset": {
+      "gpio": 19,
+      "active_low": true,
+      "evidence": "inherited-upstream-needs-gpio-check"
+    },
+    "wps": {
+      "gpio": null,
+      "active_low": null,
+      "evidence": "needs-gpio-check"
+    }
+  },
+  "uart": {
+    "baud": 115200,
+    "pins": "RX, TX, GND, VCC(do-not-connect)",
+    "status": "unverified-on-board"
+  },
+  "open_questions": [
+    "Confirm exact AX23V v1 GPIO numbers for WAN/LAN/WPS LEDs and WPS button against a physical unit or bootlog.",
+    "Verify factory stock partition layout and whether AX23V JP uses a distinct flash map from EU/US AX23 v1.",
+    "Dump radio EEPROM and verify calibration offsets and country code handling.",
+    "Verify whether hardware flow offload and DSA behavior match upstream ramips/mt7621 AX23 v1."
+  ],
+  "compatibility_claim": {
+    "ready_to_build": false,
+    "ready_to_flash": false,
+    "reason": "Board-level GPIO, factory partition offsets, and radio EEPROM have not yet been verified on physical AX23V v1 hardware."
+  }
+}

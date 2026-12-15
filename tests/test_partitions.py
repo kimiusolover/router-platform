@@ -2,16 +2,15 @@ import json
 import os
 import glob
 import pytest
-import yaml
 import jsonschema
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARTITIONS_SCHEMA_PATH = os.path.join(REPO_ROOT, "schemas", "partitions.schema.json")
 AX23V_PARTITIONS_PATH = os.path.join(
-    REPO_ROOT, "devices", "tplink", "archer-ax23v-v1", "partitions.yaml"
+    REPO_ROOT, "devices", "tplink", "archer-ax23v-v1", "partitions.json"
 )
 AX23V_DEVICE_PATH = os.path.join(
-    REPO_ROOT, "devices", "tplink", "archer-ax23v-v1", "device.yaml"
+    REPO_ROOT, "devices", "tplink", "archer-ax23v-v1", "device.json"
 )
 
 
@@ -115,13 +114,13 @@ def validate_partitions_contract(data, device_id="ax23v-v1"):
 
 def test_canonical_ax23v_v1_partitions_pass():
     with open(AX23V_PARTITIONS_PATH, "r", encoding="utf-8") as f:
-        data = yaml.safe_load(f)
+        data = json.load(f)
     validate_partitions_contract(data, device_id="ax23v-v1")
 
 
 def test_canonical_ax23v_v1_device_pass():
     with open(AX23V_DEVICE_PATH, "r", encoding="utf-8") as f:
-        data = yaml.safe_load(f)
+        data = json.load(f)
     assert data["schema"] == "router-platform.device/v1"
     assert data["id"] == "ax23v-v1"
     assert data["status"] == "discovery"
@@ -133,7 +132,7 @@ def test_canonical_ax23v_v1_device_pass():
 
 def get_base_ax23v_data():
     with open(AX23V_PARTITIONS_PATH, "r", encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        return json.load(f)
 
 
 def test_overlapping_partitions_fail():

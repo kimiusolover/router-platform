@@ -1,0 +1,28 @@
+{
+  "schema": "router-platform.device/v1",
+  "id": "ax23v-v1",
+  "vendor": "TP-Link",
+  "product": "Archer AX23V",
+  "hardware_version": "1.0",
+  "status": "discovery",
+  "architecture": "mipsel",
+  "soc": "MT7621DAT",
+  "base_device": "tplink-archer-ax23-v1",
+  "openwrt_target": "ramips/mt7621",
+  "hardware_overlay": "hardware-overlay.json",
+  "evidence": "evidence.md",
+  "regulatory": "regulatory.json",
+  "partitions": "partitions.json",
+  "preserve": [
+    "u-boot",
+    "config",
+    "tplink",
+    "radio"
+  ],
+  "image": {
+    "format": null,
+    "signing": null,
+    "rootfs": null,
+    "layout": "unset"
+  }
+}

@@ -2,7 +2,7 @@
 
 This register separates compatibility observations from facts verified on a
 specific AX23V unit.  It must not be interpreted as authorization to flash an
-image; `device.yaml` remains `status: discovery`.
+image; `device.json` remains `"status": "discovery"`.
 
 ## Directly supported by the AX23V build report
 

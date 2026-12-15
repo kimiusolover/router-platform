@@ -16,8 +16,8 @@ This directory is the canonical platform-data unit for `ax23v-v1`.
 
 ## Required consumer behavior
 
-A consumer must resolve this directory explicitly, validate that `device.yaml`
-has `id: ax23v-v1`, and retain every safety state without promotion. Missing
+A consumer must resolve this directory explicitly, validate that `device.json`
+has `"id": "ax23v-v1"`, and retain every safety state without promotion. Missing
 platform data is an error; it must not fall back to a copied device definition.
 `discovery`, `unverified`, `unset`, and `observed` prohibit image assembly,
 flash authorization, and RF authorization. The TP-Link `special_id` is a

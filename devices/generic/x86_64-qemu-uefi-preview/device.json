@@ -1,7 +1,7 @@
 {
   "schema": "router-platform.device/v1",
   "id": "x86_64-qemu-uefi-preview",
-  "vendor": "Router OS",
+  "vendor": "SystemWrt",
   "product": "x86_64 UEFI QEMU preview",
   "hardware_version": "virtual",
   "status": "discovery",
